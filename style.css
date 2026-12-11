@@ -1,0 +1,432 @@
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #0f1117;
+  --surface:     #1a1d27;
+  --surface-2:   #22263a;
+  --border:      #2e3347;
+  --text:        #e8eaf6;
+  --muted:       #7b82a3;
+  --accent:      #6c63ff;
+  --accent-h:    #8b85ff;
+  --success:     #22c55e;
+  --warning:     #f59e0b;
+  --danger:      #ef4444;
+  --radius:      12px;
+  --radius-sm:   8px;
+  --transition:  0.2s ease;
+
+  /* Strength colours */
+  --s-weak:       #ef4444;
+  --s-fair:       #f59e0b;
+  --s-good:       #3b82f6;
+  --s-strong:     #22c55e;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem 4rem;
+}
+
+/* ─── Layout ────────────────────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ─── Header ────────────────────────────────────────────────────────────────── */
+header {
+  text-align: center;
+}
+
+header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.subtitle {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.subtitle code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  color: var(--accent-h);
+  font-size: 0.8rem;
+}
+
+/* ─── Password Box ──────────────────────────────────────────────────────────── */
+.password-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.password-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4rem;
+}
+
+.password-text {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 1.05rem;
+  color: var(--text);
+  word-break: break-all;
+  flex: 1;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  transition: color var(--transition);
+}
+
+.password-text.placeholder {
+  color: var(--muted);
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.password-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ─── Icon Buttons ──────────────────────────────────────────────────────────── */
+.icon-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.icon-btn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--border);
+  border-color: var(--accent);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.icon-btn.copied {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+/* ─── Copy Message ──────────────────────────────────────────────────────────── */
+.copy-msg {
+  font-size: 0.82rem;
+  color: var(--success);
+  text-align: right;
+  min-height: 1.1rem;
+  padding-right: 0.25rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.copy-msg.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Strength Meter ────────────────────────────────────────────────────────── */
+.strength-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.strength-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.strength-label-text {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.strength-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+
+.strength-badge.weak   { color: var(--s-weak); }
+.strength-badge.fair   { color: var(--s-fair); }
+.strength-badge.good   { color: var(--s-good); }
+.strength-badge.strong { color: var(--s-strong); }
+
+.strength-bar {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 0.35s ease, background 0.35s ease;
+  background: var(--muted);
+}
+
+.strength-fill.weak   { background: var(--s-weak); }
+.strength-fill.fair   { background: var(--s-fair); }
+.strength-fill.good   { background: var(--s-good); }
+.strength-fill.strong { background: var(--s-strong); }
+
+/* ─── Controls Card ─────────────────────────────────────────────────────────── */
+.controls {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── Control Group ─────────────────────────────────────────────────────────── */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.control-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.length-display {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent-h);
+  min-width: 2rem;
+  text-align: right;
+}
+
+/* ─── Slider ────────────────────────────────────────────────────────────────── */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  outline: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.slider::-webkit-slider-thumb:hover {
+  background: var(--accent-h);
+  transform: scale(1.15);
+}
+
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+  transition: background var(--transition);
+}
+
+.slider-endpoints {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0 2px;
+}
+
+/* ─── Checkboxes ────────────────────────────────────────────────────────────── */
+.checkboxes .control-label {
+  margin-bottom: 0.15rem;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  flex-shrink: 0;
+  position: relative;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.checkbox-label input:checked + .checkbox-custom {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox-label input:checked + .checkbox-custom::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  width: 5px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.checkbox-label:hover .checkbox-custom {
+  border-color: var(--accent);
+}
+
+.checkbox-text {
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+.checkbox-text em {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ─── Validation ────────────────────────────────────────────────────────────── */
+.validation-msg {
+  font-size: 0.8rem;
+  color: var(--danger);
+  min-height: 1.1rem;
+}
+
+/* ─── Generate Button ───────────────────────────────────────────────────────── */
+.btn-generate {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-generate:hover {
+  background: var(--accent-h);
+}
+
+.btn-generate:active {
+  transform: scale(0.98);
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding-top: 0.5rem;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 400px) {
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .password-text {
+    font-size: 0.9rem;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Password Generator</h1>
+        <p class="subtitle">Secure passwords powered by <code>crypto.getRandomValues</code></p>
+      </header>
+
+      <main>
+        <!-- Password Display -->
+        <section class="password-section" aria-label="Generated password">
+          <div class="password-box">
+            <span id="password-output" class="password-text" aria-live="polite" aria-label="Generated password">Click Generate</span>
+            <div class="password-actions">
+              <button id="btn-copy" class="icon-btn" title="Copy to clipboard" aria-label="Copy password to clipboard" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+              <button id="btn-regenerate" class="icon-btn" title="Regenerate password" aria-label="Regenerate password" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="copy-msg" class="copy-msg" aria-live="polite" role="status"></div>
+        </section>
+
+        <!-- Strength Meter -->
+        <section class="strength-section" aria-label="Password strength">
+          <div class="strength-label-row">
+            <span class="strength-label-text">Strength</span>
+            <span id="strength-text" class="strength-badge" aria-live="polite">—</span>
+          </div>
+          <div class="strength-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="4" aria-label="Password strength meter">
+            <div id="strength-fill" class="strength-fill"></div>
+          </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls" aria-label="Password options">
+
+          <!-- Length Slider -->
+          <div class="control-group">
+            <div class="control-row">
+              <label for="length-slider" class="control-label">Length</label>
+              <span id="length-display" class="length-display">16</span>
+            </div>
+            <input
+              type="range"
+              id="length-slider"
+              class="slider"
+              min="4"
+              max="64"
+              value="16"
+              aria-valuemin="4"
+              aria-valuemax="64"
+              aria-valuenow="16"
+              aria-label="Password length"
+            />
+            <div class="slider-endpoints">
+              <span>4</span>
+              <span>64</span>
+            </div>
+          </div>
+
+          <!-- Character Type Checkboxes -->
+          <div class="control-group checkboxes">
+            <p class="control-label">Character types</p>
+            <div class="checkbox-grid">
+              <label class="checkbox-label">
+                <input type="checkbox" id="opt-uppercase" checked />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Uppercase <em>A–Z</em></span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="opt-lowercase" checked />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Lowercase <em>a–z</em></span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="opt-numbers" checked />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Numbers <em>0–9</em></span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="opt-symbols" />
+                <span class="checkbox-custom"></span>
+                <span class="checkbox-text">Symbols <em>!@#…</em></span>
+              </label>
+            </div>
+            <p id="validation-msg" class="validation-msg" role="alert" aria-live="assertive"></p>
+          </div>
+
+          <!-- Generate Button -->
+          <button id="btn-generate" class="btn-generate">Generate Password</button>
+
+        </section>
+      </main>
+
+      <footer>
+        <p>All passwords are generated locally &mdash; nothing is sent over the network.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
